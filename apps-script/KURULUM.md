@@ -24,7 +24,7 @@ Admin ve IK panellerinin **gerçek** veriyle çalışması için tek seferlik ~1
 
 1. Üstteki fonksiyon menüsünden **`setup`**'ı seçin → **Çalıştır** (▶).
 2. İlk çalıştırmada Google **izin** isteyecek → hesabınızı seçin → *Advanced → Go to project (unsafe)* → **Allow**.
-3. Bu adım `Speakers` ve `Program` sayfalarını oluşturur ve şifreleri `zenithadmin2026` / `zenithik2026` yapar.
+3. Bu adım `Speakers`, `Program` ve `Announcements` sayfalarını oluşturur ve şifreleri `zenithadmin2026` / `zenithik2026` yapar.
 
 ## 4) Şifreleri belirleyin (önemli)
 
@@ -74,6 +74,14 @@ Değişikliği commit'leyip Vercel'e gönderin (otomatik yayınlanır).
 3. **Program** sekmesinde **“Mevcut içerikle doldur”** → **“Programı Kaydet”**.
 
 Artık konuşmacılar ve program sayfaları bu veriyi gösterir; panelden yaptığınız her değişiklik herkese yansır.
+
+### Duyuru yayınlama
+
+1. `admin-login.html` üzerinden admin hesabıyla giriş yapın.
+2. `admin-panel.html` sayfasındaki duyuru formundan başlık ve metni yayınlayın; eski duyuruları aynı panelden silebilirsiniz.
+3. Duyurular ana sayfanın sağındaki listede görünür. Ana sayfa, yeni duyuruları yaklaşık 20 saniyede bir kontrol eder.
+
+Yeni bir `Announcements` sayfası gerekirse backend bu sayfayı ilk duyuru isteğinde oluşturur. Güncel `Code.gs` kodunu Apps Script'e ekledikten sonra **Manage deployments → Edit → New version → Deploy** adımıyla yeniden yayınlayın. Duyuruların tüm ziyaretçilere ulaşması için `config.js` içindeki Apps Script URL'si ayarlı olmalı; URL boşsa demo verisi yalnızca aynı tarayıcıda görünür.
 
 ---
 

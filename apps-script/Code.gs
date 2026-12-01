@@ -14,6 +14,7 @@
 
 var SPEAKER_COLS = ["name", "title", "photo", "bio"];
 var PROGRAM_COLS = ["day", "time", "title", "desc", "speakerNames", "speakerTitle", "photos"];
+var ANNOUNCEMENT_COLS = ["id", "title", "message", "createdAt"];
 var STATUS_HEADER = "Durum"; // başvuru yanıt sayfasına eklenen onay durumu sütunu
 
 // ---------- HTTP giriş noktaları ----------
@@ -23,6 +24,7 @@ function doGet(e) {
   try {
     if (action === "speakers") return json({ ok: true, data: getSpeakers() });
     if (action === "program")  return json({ ok: true, data: getProgram() });
+    if (action === "announcements") return json({ ok: true, data: getAnnouncements() });
     if (action === "applications") {
       if (!roleOf(e.parameter.token)) return json({ ok: false, error: "Yetkisiz." });
       return json(getApplications());
@@ -59,6 +61,15 @@ function doPost(e) {
     if (action === "saveProgram") {
       if (role !== "admin") return json({ ok: false, error: "Bu işlem için admin yetkisi gerekir." });
       saveProgram(body.data || []); return json({ ok: true });
+    }
+    if (action === "createAnnouncement") {
+      if (role !== "admin") return json({ ok: false, error: "Bu işlem için admin yetkisi gerekir." });
+      return json({ ok: true, data: createAnnouncement(body.title, body.message) });
+    }
+    if (action === "deleteAnnouncement") {
+      if (role !== "admin") return json({ ok: false, error: "Bu işlem için admin yetkisi gerekir." });
+      deleteAnnouncement(String(body.id || ""));
+      return json({ ok: true });
     }
     if (action === "setStatus") {
       // admin veya ik onaylayabilir
@@ -131,6 +142,53 @@ function saveProgram(list) {
     ];
   });
   writeSheet("Program", PROGRAM_COLS, rows);
+}
+
+// ---------- Duyurular ----------
+
+function getAnnouncements() {
+  return readObjects(ensureSheet("Announcements", ANNOUNCEMENT_COLS))
+    .map(function (o) {
+      return {
+        id: String(o.id || ""),
+        title: String(o.title || ""),
+        message: String(o.message || ""),
+        createdAt: String(o.createdAt || "")
+      };
+    })
+    .sort(function (a, b) { return b.createdAt.localeCompare(a.createdAt); });
+}
+
+function createAnnouncement(title, message) {
+  title = String(title || "").trim();
+  message = String(message || "").trim();
+  if (!title || title.length > 120) throw new Error("Duyuru başlığı 1-120 karakter olmalıdır.");
+  if (!message || message.length > 3000) throw new Error("Duyuru metni 1-3000 karakter olmalıdır.");
+
+  var announcement = {
+    id: Utilities.getUuid(),
+    title: title,
+    message: message,
+    createdAt: new Date().toISOString()
+  };
+  ensureSheet("Announcements", ANNOUNCEMENT_COLS).appendRow([
+    announcement.id, announcement.title, announcement.message, announcement.createdAt
+  ]);
+  return announcement;
+}
+
+function deleteAnnouncement(id) {
+  if (!id) throw new Error("Duyuru kimliği eksik.");
+  var sheet = ensureSheet("Announcements", ANNOUNCEMENT_COLS);
+  var values = sheet.getDataRange().getValues();
+  var idCol = values.length ? values[0].map(function (h) { return String(h).trim(); }).indexOf("id") : -1;
+  for (var row = 1; row < values.length; row++) {
+    if (idCol >= 0 && String(values[row][idCol]) === id) {
+      sheet.deleteRow(row + 1);
+      return;
+    }
+  }
+  throw new Error("Silinecek duyuru bulunamadı.");
 }
 
 // ---------- Başvurular (Form yanıtları) ----------
@@ -365,8 +423,9 @@ function json(obj) {
 function setup() {
   ensureSheet("Speakers", SPEAKER_COLS);
   ensureSheet("Program", PROGRAM_COLS);
+  ensureSheet("Announcements", ANNOUNCEMENT_COLS);
   var props = PropertiesService.getScriptProperties();
-  if (!props.getProperty("ADMIN_PASSWORD")) props.setProperty("ADMIN_PASSWORD", "Vdmin_Z3nith2728");
+  if (!props.getProperty("ADMIN_PASSWORD")) props.setProperty("ADMIN_PASSWORD", "zenithadmin2026");
   if (!props.getProperty("IK_PASSWORD")) props.setProperty("IK_PASSWORD", "IK_Z3nith2728");
   Logger.log("Kurulum tamam. Şifreler: ADMIN_PASSWORD ve IK_PASSWORD ayarlandı (lütfen güçlü değerlerle değiştirin).");
 }

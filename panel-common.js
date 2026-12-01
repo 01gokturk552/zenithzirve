@@ -12,6 +12,7 @@
     var LS = {
         speakers: "zenith_speakers",
         program: "zenith_program",
+        announcements: "zenith_announcements",
         token: "zenith_token",
         role: "zenith_role"
     };
@@ -116,6 +117,49 @@
                 }
                 throw new Error((res && res.error) || "Program alınamadı.");
             });
+        },
+
+        getAnnouncements: function () {
+            if (!hasApi()) return Promise.resolve(lsGet(LS.announcements, []));
+            return apiGet({ action: "announcements" }).then(function (res) {
+                if (res && res.ok && Array.isArray(res.data)) return res.data;
+                throw new Error((res && res.error) || "Duyurular alınamadı.");
+            });
+        },
+
+        createAnnouncement: function (title, message) {
+            if (!hasApi()) {
+                return Promise.resolve().then(function () {
+                    var announcements = lsGet(LS.announcements, []);
+                    var item = {
+                        id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+                        title: title,
+                        message: message,
+                        createdAt: new Date().toISOString()
+                    };
+                    announcements.unshift(item);
+                    lsSet(LS.announcements, announcements);
+                    return { ok: true, data: item };
+                });
+            }
+            return apiPost({
+                action: "createAnnouncement", token: Auth.token(),
+                title: title, message: message
+            }).then(checkSave);
+        },
+
+        deleteAnnouncement: function (id) {
+            if (!hasApi()) {
+                return Promise.resolve().then(function () {
+                    var announcements = lsGet(LS.announcements, []);
+                    var remaining = announcements.filter(function (item) { return item.id !== id; });
+                    if (remaining.length === announcements.length) throw new Error("Duyuru bulunamadı.");
+                    lsSet(LS.announcements, remaining);
+                    return { ok: true };
+                });
+            }
+            return apiPost({ action: "deleteAnnouncement", token: Auth.token(), id: id })
+                .then(checkSave);
         },
 
         saveSpeakers: function (speakers) {

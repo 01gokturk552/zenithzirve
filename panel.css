@@ -630,7 +630,42 @@ table.data-table tbody tr:hover { background: rgba(59, 130, 246, 0.08); }
     margin-bottom: 1.5rem;
 }
 
+.announcement-editor h2,
+.announcement-management h2 {
+    margin: 0 0 1.25rem;
+    color: var(--primary);
+    font-size: 1.25rem;
+}
+
+.announcement-management { margin-top: 2.5rem; }
+
+.announcement-management-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.announcement-management-head h2 { margin: 0; }
+
+.announcement-admin-date {
+    display: block;
+    margin: -0.45rem 0 0.75rem;
+    color: var(--muted-foreground);
+    font-size: 0.8rem;
+}
+
+.announcement-admin-message {
+    margin: 0;
+    color: var(--foreground);
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 @media (max-width: 640px) {
     .spk-row { grid-template-columns: 1fr; }
     .panel-head h1 { font-size: 1.8rem; }
+    .announcement-management-head { align-items: flex-start; }
 }

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#1e3a8a">
+    <title>Duyuru Yönetimi | Zenith Zirve</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="panel.css">
+</head>
+<body class="panel-body">
+    <header class="panel-topbar">
+        <div class="container">
+            <div class="panel-brand">
+                <a class="logo" href="./index.html">ZENITH ZİRVE</a>
+                <span class="tag">Yönetim</span>
+            </div>
+            <nav class="panel-actions" aria-label="Panel bağlantıları">
+                <a class="panel-link" href="./index.html">Siteyi Görüntüle</a>
+                <button id="logoutBtn" class="pbtn pbtn-ghost pbtn-sm" type="button">Çıkış Yap</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="panel-main">
+        <div class="container">
+            <section class="panel-head">
+                <h1>Duyuru yönetimi</h1>
+                <p>Buradan yayınladığınız duyurular ana sayfanın sağında ziyaretçilere gösterilir.</p>
+            </section>
+            <div id="modeBanner" class="mode-banner" hidden></div>
+            <div id="globalStatus" class="status" role="status" aria-live="polite"></div>
+
+            <section class="editor-card announcement-editor" aria-labelledby="createTitle">
+                <h2 id="createTitle">Yeni duyuru yayınla</h2>
+                <form id="announcementForm">
+                    <div class="field">
+                        <label for="announcementTitle">Başlık</label>
+                        <input id="announcementTitle" name="title" type="text" maxlength="120" required>
+                    </div>
+                    <div class="field">
+                        <label for="announcementMessage">Duyuru metni</label>
+                        <textarea id="announcementMessage" name="message" rows="6" maxlength="3000" required></textarea>
+                    </div>
+                    <div class="save-bar">
+                        <span id="announcementCount" class="dirty-note">0 / 3000 karakter</span>
+                        <button id="publishAnnouncement" class="pbtn pbtn-primary" type="submit">Duyuruyu Yayınla</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="announcement-management" aria-labelledby="listTitle">
+                <div class="announcement-management-head">
+                    <h2 id="listTitle">Yayınlanan duyurular</h2>
+                    <button id="reloadAnnouncements" class="pbtn pbtn-ghost pbtn-sm" type="button">Yenile</button>
+                </div>
+                <div id="adminAnnouncementList" class="card-list" aria-live="polite" aria-busy="true">
+                    <div class="empty-state">Duyurular yükleniyor…</div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="config.js"></script>
+    <script src="panel-common.js"></script>
+    <script src="admin-announcements.js"></script>
+</body>
+</html>
