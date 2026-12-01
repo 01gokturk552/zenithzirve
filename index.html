@@ -3,165 +3,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zenith Zirve'26 | Ulusal Gençlik Zirvesi</title>
-    <meta name="description" content="Zenith Zirve'26 — 27-28 Haziran 2026, Eyüpsultan Kültür ve Sanat Merkezi. Türkiye'nin dört bir yanından gençleri buluşturan ulusal gençlik zirvesi.">
-    <meta name="author" content="Zenith Zirve">
-    <meta name="theme-color" content="#1e3a8a">
-    <link rel="canonical" href="https://01gokturk552.github.io/zenithzirve/index.html">
-
-    <!-- Open Graph / Sosyal Medya -->
+    <meta name="theme-color" content="#10172b">
+    <meta name="description" content="Zenith Zirve web sitesi kapsamlı ve uzun süreli bakım çalışmaları nedeniyle geçici olarak hizmet dışıdır.">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Zenith Zirve'26">
-    <meta property="og:locale" content="tr_TR">
-    <meta property="og:title" content="Zenith Zirve'26 | Ulusal Gençlik Zirvesi">
-    <meta property="og:description" content="27-28 Haziran 2026, Eyüpsultan Kültür ve Sanat Merkezi. Türkiye'nin dört bir yanından gençleri buluşturan ulusal gençlik zirvesi.">
-    <meta property="og:url" content="https://01gokturk552.github.io/zenithzirve/index.html">
-    <meta property="og:image" content="https://01gokturk552.github.io/zenithzirve/zenithzirve.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Zenith Zirve'26 | Ulusal Gençlik Zirvesi">
-    <meta name="twitter:description" content="27-28 Haziran 2026, Eyüpsultan Kültür ve Sanat Merkezi. Gençleri buluşturan ulusal gençlik zirvesi.">
-    <meta name="twitter:image" content="https://01gokturk552.github.io/zenithzirve/zenithzirve.png">
-
-    <link rel="stylesheet" href="styles.css">
+    <meta property="og:title" content="Zenith Zirve | Bakım Çalışması">
+    <meta property="og:description" content="Web sitemizde kapsamlı ve uzun süreli bakım çalışmaları yürütülüyor.">
+    <meta property="og:url" content="https://www.zenithzirve.com/">
+    <title>Bakım Çalışması | Zenith Zirve</title>
+    <link rel="canonical" href="https://www.zenithzirve.com/">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" href="zenithzirve.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            background: #10172b;
+            color: #f7f5ef;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            min-height: 100svh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 32px 20px;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(52, 79, 133, 0.3), transparent 58%),
+                #10172b;
+        }
+
+        main {
+            width: min(100%, 720px);
+            padding: clamp(32px, 7vw, 72px);
+            border: 1px solid rgba(220, 184, 112, 0.3);
+            border-radius: 24px;
+            background: rgba(18, 27, 49, 0.88);
+            box-shadow: 0 28px 90px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .brand {
+            margin: 0 0 48px;
+            color: #e2c17c;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 24px;
+            color: #e2c17c;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            line-height: 1.5;
+            text-transform: uppercase;
+        }
+
+        .status::before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            content: "";
+            box-shadow: 0 0 14px rgba(226, 193, 124, 0.75);
+        }
+
+        h1 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 500;
+            letter-spacing: -0.045em;
+            line-height: 1.08;
+        }
+
+        .message {
+            max-width: 540px;
+            margin: 24px auto 0;
+            color: #c3cada;
+            font-size: clamp(1rem, 2.5vw, 1.125rem);
+            line-height: 1.8;
+        }
+
+        .note {
+            max-width: 500px;
+            margin: 24px auto 0;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #929db3;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        footer {
+            margin-top: 48px;
+            color: #78849c;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 14px;
+            }
+
+            main {
+                border-radius: 18px;
+            }
+
+            .brand {
+                margin-bottom: 38px;
+            }
+
+            footer {
+                margin-top: 38px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <a class="skip-link" href="#main">İçeriğe geç</a>
-    <!-- Navigasyon -->
-    <nav class="navbar" aria-label="Ana navigasyon">
-        <div class="container">
-            <div class="nav-brand">
-                <a href="index.html">Zenith Zirve'26</a>
-            </div>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html" class="active">Ana Sayfa</a></li>
-                <li><a href="hakkimizda.html">Hakkımızda</a></li>
-                <li><a href="ekibimiz.html">Ekibimiz</a></li>
-                <li><a href="program.html">Program</a></li>
-                <li><a href="konusmacilarimiz.html">Konuşmacılarımız</a></li>
-                <li><a href="iletisim.html">İletişim</a></li>
-                <li><a href="basvuru.html" class="btn-nav">Başvuru</a></li>
-            </ul>
-            <button class="hamburger" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="navMenu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
-
-    <main id="main">
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1>Zenith Zirve 2026</h1>
-                <p>Türkiye'nin En Kapsamlı Gençlik Zirvesi</p>
-                <div class="hero-buttons">
-                    <a href="basvuru.html" class="btn btn-primary">Hemen Başvur</a>
-                    <a href="program.html" class="btn btn-secondary">Programı İncele</a>
-                </div>
-            </div>
-            <div class="hero-info">
-                <div class="info-item">
-                    <div class="info-icon">📅</div>
-                    <div class="info-text">
-                        <strong>Tarih</strong>
-                        <span>27-28 Haziran 2026</span>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <div class="info-icon">📍</div>
-                    <div class="info-text">
-                        <strong>Konum</strong>
-                        <span>Eyüpsultan Kültür&Sanat Merkezi</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Countdown Section -->
-    <section class="countdown-section">
-        <div class="container">
-            <div class="countdown">
-                <div class="countdown-item">
-                    <span class="countdown-number" id="days">00</span>
-                    <span class="countdown-label">Gün</span>
-                </div>
-                <div class="countdown-item">
-                    <span class="countdown-number" id="hours">00</span>
-                    <span class="countdown-label">Saat</span>
-                </div>
-                <div class="countdown-item">
-                    <span class="countdown-number" id="minutes">00</span>
-                    <span class="countdown-label">Dakika</span>
-                </div>
-                <div class="countdown-item">
-                    <span class="countdown-number" id="seconds">00</span>
-                    <span class="countdown-label">Saniye</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta">
-        <div class="container">
-            <h2>Yerini Ayır</h2>
-            <p>Zenith Zirve 2026'da yerini almak için hemen başvur</p>
-            <a href="basvuru.html" class="btn btn-primary btn-large">Hemen Başvur</a>
-        </div>
-    </section>
+    <main>
+        <p class="brand">Zenith Zirve</p>
+        <p class="status">Uzun süreli bakım çalışması</p>
+        <h1>Sitemiz yenileniyor</h1>
+        <p class="message">
+            Zenith Zirve web sitemizde kapsamlı bir bakım ve yenileme süreci yürütüyoruz.
+            Bu çalışmaların uzun bir süre devam etmesi planlanmaktadır.
+        </p>
+        <p class="note">
+            Bakım süresince başvuru, program ve diğer site sayfalarına erişilemeyecektir.
+            Çalışmalar tamamlandığında güncel bilgiler burada paylaşılacaktır.
+        </p>
+        <footer>ANLAYIŞINIZ İÇİN TEŞEKKÜR EDERİZ</footer>
     </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-section">
-                    <h3>Zenith Zirve'26</h3>
-                    <p>Türkiye'nin dört bir yanından gençleri bir araya getirerek fikir üreten, tartışan ve geleceği şekillendiren bir ulusal gençlik platformuyuz.</p>
-                </div>
-                <div class="footer-section">
-                    <h3>Hızlı Linkler</h3>
-                    <ul>
-                        <li><a href="index.html">Ana Sayfa</a></li>
-                        <li><a href="hakkimizda.html">Hakkımızda</a></li>
-                        <li><a href="ekibimiz.html">Ekibimiz</a></li>
-                        <li><a href="program.html">Program</a></li>
-                        <li><a href="konusmacilarimiz.html">Konuşmacılarımız</a></li>
-                        <li><a href="iletisim.html">İletişim</a></li>
-                        <li><a href="basvuru.html">Başvuru</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>İletişim</h3>
-                    <ul>
-                        <li>📧 zenithzirve@gmail.com</li>
-                        <li>📍 İstanbul, Türkiye</li>
-                        <li>📱 +90 546 926 20 10 - Yiğit Efe Sevir</li>
-                        <li>📱 +90 501 012 58 60 - Ada Nehir Şahin</li>                        
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>Etkinlik Bilgileri</h3>
-                    <ul>
-                        <li>📅 27-28 Haziran 2026</li>
-                        <li>📍 Eyüpsultan Kültür&Sanat Merkezi</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Zenith Zirve. Tüm hakları saklıdır.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
